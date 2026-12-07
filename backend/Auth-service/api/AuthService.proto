@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package github.com.treeesk.milesandus.auth_service;
+
+option go_package = "github.com/Treeesk/MilesAndUs/gen/auth/v1";
+
+service Auth_service {
+    // сначала отправляется сессия пользователя, если ее нет, то телеграм данные
+    rpc ValidateSession(SessionRequest) returns (IdResponse) {}
+    // Отправка телеграм данных
+    rpc LoginWithTeleram(LoginWithTelegramRequest) returns (SessionResponse) {}
+
+    // мб добавить логаут и подобное
+}
+
+message LoginWithTelegramRequest {
+    string init_data = 1;
+}
+
+message SessionResponse {
+    string session_token = 1;
+    string user_id = 2;
+}
+
+message SessionRequest {
+    string session_token = 1;
+}
+
+message IdResponse {
+    string user_id = 1;
+}
