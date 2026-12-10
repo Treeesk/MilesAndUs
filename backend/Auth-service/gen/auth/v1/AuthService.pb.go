@@ -7,12 +7,11 @@
 package v1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -223,7 +222,7 @@ const file_Auth_service_api_AuthService_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId2\xb2\x02\n" +
 	"\fAuth_service\x12\x87\x01\n" +
 	"\x0fValidateSession\x12:.github.com.treeesk.milesandus.auth_service.SessionRequest\x1a6.github.com.treeesk.milesandus.auth_service.IdResponse\"\x00\x12\x97\x01\n" +
-	"\x10LoginWithTeleram\x12D.github.com.treeesk.milesandus.auth_service.LoginWithTelegramRequest\x1a;.github.com.treeesk.milesandus.auth_service.SessionResponse\"\x00B+Z)github.com/Treeesk/MilesAndUs/gen/auth/v1b\x06proto3"
+	"\x10LoginWithTeleram\x12D.github.com.treeesk.milesandus.auth_service.LoginWithTelegramRequest\x1a;.github.com.treeesk.milesandus.auth_service.SessionResponse\"\x00B@Z>github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth/v1b\x06proto3"
 
 var (
 	file_Auth_service_api_AuthService_proto_rawDescOnce sync.Once
