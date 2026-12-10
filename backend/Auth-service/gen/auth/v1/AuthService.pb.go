@@ -9,6 +9,7 @@ package v1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -67,7 +68,6 @@ func (x *LoginWithTelegramRequest) GetInitData() string {
 
 type SessionResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	SessionToken  string                 `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -103,60 +103,9 @@ func (*SessionResponse) Descriptor() ([]byte, []int) {
 	return file_Auth_service_api_AuthService_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *SessionResponse) GetSessionToken() string {
-	if x != nil {
-		return x.SessionToken
-	}
-	return ""
-}
-
 func (x *SessionResponse) GetUserId() string {
 	if x != nil {
 		return x.UserId
-	}
-	return ""
-}
-
-type SessionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SessionToken  string                 `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SessionRequest) Reset() {
-	*x = SessionRequest{}
-	mi := &file_Auth_service_api_AuthService_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SessionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SessionRequest) ProtoMessage() {}
-
-func (x *SessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_Auth_service_api_AuthService_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SessionRequest.ProtoReflect.Descriptor instead.
-func (*SessionRequest) Descriptor() ([]byte, []int) {
-	return file_Auth_service_api_AuthService_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *SessionRequest) GetSessionToken() string {
-	if x != nil {
-		return x.SessionToken
 	}
 	return ""
 }
@@ -170,7 +119,7 @@ type IdResponse struct {
 
 func (x *IdResponse) Reset() {
 	*x = IdResponse{}
-	mi := &file_Auth_service_api_AuthService_proto_msgTypes[3]
+	mi := &file_Auth_service_api_AuthService_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -182,7 +131,7 @@ func (x *IdResponse) String() string {
 func (*IdResponse) ProtoMessage() {}
 
 func (x *IdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_Auth_service_api_AuthService_proto_msgTypes[3]
+	mi := &file_Auth_service_api_AuthService_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -195,7 +144,7 @@ func (x *IdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdResponse.ProtoReflect.Descriptor instead.
 func (*IdResponse) Descriptor() ([]byte, []int) {
-	return file_Auth_service_api_AuthService_proto_rawDescGZIP(), []int{3}
+	return file_Auth_service_api_AuthService_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *IdResponse) GetUserId() string {
@@ -209,20 +158,17 @@ var File_Auth_service_api_AuthService_proto protoreflect.FileDescriptor
 
 const file_Auth_service_api_AuthService_proto_rawDesc = "" +
 	"\n" +
-	"\"Auth-service/api/AuthService.proto\x12*github.com.treeesk.milesandus.auth_service\"7\n" +
+	"\"Auth-service/api/AuthService.proto\x12*github.com.treeesk.milesandus.auth_service\x1a\x1bgoogle/protobuf/empty.proto\"7\n" +
 	"\x18LoginWithTelegramRequest\x12\x1b\n" +
-	"\tinit_data\x18\x01 \x01(\tR\binitData\"O\n" +
-	"\x0fSessionResponse\x12#\n" +
-	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\tR\x06userId\"5\n" +
-	"\x0eSessionRequest\x12#\n" +
-	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\"%\n" +
+	"\tinit_data\x18\x01 \x01(\tR\binitData\"?\n" +
+	"\x0fSessionResponse\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\tR\x06userIdJ\x04\b\x01\x10\x02R\rsession_token\"%\n" +
 	"\n" +
 	"IdResponse\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId2\xb2\x02\n" +
-	"\fAuth_service\x12\x87\x01\n" +
-	"\x0fValidateSession\x12:.github.com.treeesk.milesandus.auth_service.SessionRequest\x1a6.github.com.treeesk.milesandus.auth_service.IdResponse\"\x00\x12\x97\x01\n" +
-	"\x10LoginWithTeleram\x12D.github.com.treeesk.milesandus.auth_service.LoginWithTelegramRequest\x1a;.github.com.treeesk.milesandus.auth_service.SessionResponse\"\x00B@Z>github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth/v1b\x06proto3"
+	"\auser_id\x18\x01 \x01(\tR\x06userId2\x8e\x02\n" +
+	"\fAuth_service\x12c\n" +
+	"\x0fValidateSession\x12\x16.google.protobuf.Empty\x1a6.github.com.treeesk.milesandus.auth_service.IdResponse\"\x00\x12\x98\x01\n" +
+	"\x11LoginWithTelegram\x12D.github.com.treeesk.milesandus.auth_service.LoginWithTelegramRequest\x1a;.github.com.treeesk.milesandus.auth_service.SessionResponse\"\x00B@Z>github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth/v1b\x06proto3"
 
 var (
 	file_Auth_service_api_AuthService_proto_rawDescOnce sync.Once
@@ -236,18 +182,18 @@ func file_Auth_service_api_AuthService_proto_rawDescGZIP() []byte {
 	return file_Auth_service_api_AuthService_proto_rawDescData
 }
 
-var file_Auth_service_api_AuthService_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_Auth_service_api_AuthService_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_Auth_service_api_AuthService_proto_goTypes = []any{
 	(*LoginWithTelegramRequest)(nil), // 0: github.com.treeesk.milesandus.auth_service.LoginWithTelegramRequest
 	(*SessionResponse)(nil),          // 1: github.com.treeesk.milesandus.auth_service.SessionResponse
-	(*SessionRequest)(nil),           // 2: github.com.treeesk.milesandus.auth_service.SessionRequest
-	(*IdResponse)(nil),               // 3: github.com.treeesk.milesandus.auth_service.IdResponse
+	(*IdResponse)(nil),               // 2: github.com.treeesk.milesandus.auth_service.IdResponse
+	(*emptypb.Empty)(nil),            // 3: google.protobuf.Empty
 }
 var file_Auth_service_api_AuthService_proto_depIdxs = []int32{
-	2, // 0: github.com.treeesk.milesandus.auth_service.Auth_service.ValidateSession:input_type -> github.com.treeesk.milesandus.auth_service.SessionRequest
-	0, // 1: github.com.treeesk.milesandus.auth_service.Auth_service.LoginWithTeleram:input_type -> github.com.treeesk.milesandus.auth_service.LoginWithTelegramRequest
-	3, // 2: github.com.treeesk.milesandus.auth_service.Auth_service.ValidateSession:output_type -> github.com.treeesk.milesandus.auth_service.IdResponse
-	1, // 3: github.com.treeesk.milesandus.auth_service.Auth_service.LoginWithTeleram:output_type -> github.com.treeesk.milesandus.auth_service.SessionResponse
+	3, // 0: github.com.treeesk.milesandus.auth_service.Auth_service.ValidateSession:input_type -> google.protobuf.Empty
+	0, // 1: github.com.treeesk.milesandus.auth_service.Auth_service.LoginWithTelegram:input_type -> github.com.treeesk.milesandus.auth_service.LoginWithTelegramRequest
+	2, // 2: github.com.treeesk.milesandus.auth_service.Auth_service.ValidateSession:output_type -> github.com.treeesk.milesandus.auth_service.IdResponse
+	1, // 3: github.com.treeesk.milesandus.auth_service.Auth_service.LoginWithTelegram:output_type -> github.com.treeesk.milesandus.auth_service.SessionResponse
 	2, // [2:4] is the sub-list for method output_type
 	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
@@ -266,7 +212,7 @@ func file_Auth_service_api_AuthService_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_Auth_service_api_AuthService_proto_rawDesc), len(file_Auth_service_api_AuthService_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

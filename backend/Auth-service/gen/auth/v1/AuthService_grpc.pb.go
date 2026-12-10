@@ -11,6 +11,7 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,18 +20,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AuthService_ValidateSession_FullMethodName  = "/github.com.treeesk.milesandus.auth_service.Auth_service/ValidateSession"
-	AuthService_LoginWithTeleram_FullMethodName = "/github.com.treeesk.milesandus.auth_service.Auth_service/LoginWithTeleram"
+	AuthService_ValidateSession_FullMethodName   = "/github.com.treeesk.milesandus.auth_service.Auth_service/ValidateSession"
+	AuthService_LoginWithTelegram_FullMethodName = "/github.com.treeesk.milesandus.auth_service.Auth_service/LoginWithTelegram"
 )
 
 // AuthServiceClient is the client API for AuthService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type AuthServiceClient interface {
-	// сначала отправляется сессия пользователя, если ее нет, то телеграм данные
-	ValidateSession(ctx context.Context, in *SessionRequest, opts ...grpc.CallOption) (*IdResponse, error)
-	// Отправка телеграм данных
-	LoginWithTeleram(ctx context.Context, in *LoginWithTelegramRequest, opts ...grpc.CallOption) (*SessionResponse, error)
+	// Токен сессии передаётся в cookie через входящие метаданные.
+	ValidateSession(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*IdResponse, error)
+	// При успешном входе токен передаётся через заголовок Set-Cookie.
+	LoginWithTelegram(ctx context.Context, in *LoginWithTelegramRequest, opts ...grpc.CallOption) (*SessionResponse, error)
 }
 
 type authServiceClient struct {
@@ -41,7 +42,7 @@ func NewAuthServiceClient(cc grpc.ClientConnInterface) AuthServiceClient {
 	return &authServiceClient{cc}
 }
 
-func (c *authServiceClient) ValidateSession(ctx context.Context, in *SessionRequest, opts ...grpc.CallOption) (*IdResponse, error) {
+func (c *authServiceClient) ValidateSession(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*IdResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IdResponse)
 	err := c.cc.Invoke(ctx, AuthService_ValidateSession_FullMethodName, in, out, cOpts...)
@@ -51,10 +52,10 @@ func (c *authServiceClient) ValidateSession(ctx context.Context, in *SessionRequ
 	return out, nil
 }
 
-func (c *authServiceClient) LoginWithTeleram(ctx context.Context, in *LoginWithTelegramRequest, opts ...grpc.CallOption) (*SessionResponse, error) {
+func (c *authServiceClient) LoginWithTelegram(ctx context.Context, in *LoginWithTelegramRequest, opts ...grpc.CallOption) (*SessionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SessionResponse)
-	err := c.cc.Invoke(ctx, AuthService_LoginWithTeleram_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, AuthService_LoginWithTelegram_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -65,10 +66,10 @@ func (c *authServiceClient) LoginWithTeleram(ctx context.Context, in *LoginWithT
 // All implementations must embed UnimplementedAuthServiceServer
 // for forward compatibility.
 type AuthServiceServer interface {
-	// сначала отправляется сессия пользователя, если ее нет, то телеграм данные
-	ValidateSession(context.Context, *SessionRequest) (*IdResponse, error)
-	// Отправка телеграм данных
-	LoginWithTeleram(context.Context, *LoginWithTelegramRequest) (*SessionResponse, error)
+	// Токен сессии передаётся в cookie через входящие метаданные.
+	ValidateSession(context.Context, *emptypb.Empty) (*IdResponse, error)
+	// При успешном входе токен передаётся через заголовок Set-Cookie.
+	LoginWithTelegram(context.Context, *LoginWithTelegramRequest) (*SessionResponse, error)
 	mustEmbedUnimplementedAuthServiceServer()
 }
 
@@ -79,11 +80,11 @@ type AuthServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedAuthServiceServer struct{}
 
-func (UnimplementedAuthServiceServer) ValidateSession(context.Context, *SessionRequest) (*IdResponse, error) {
+func (UnimplementedAuthServiceServer) ValidateSession(context.Context, *emptypb.Empty) (*IdResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ValidateSession not implemented")
 }
-func (UnimplementedAuthServiceServer) LoginWithTeleram(context.Context, *LoginWithTelegramRequest) (*SessionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method LoginWithTeleram not implemented")
+func (UnimplementedAuthServiceServer) LoginWithTelegram(context.Context, *LoginWithTelegramRequest) (*SessionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LoginWithTelegram not implemented")
 }
 func (UnimplementedAuthServiceServer) mustEmbedUnimplementedAuthServiceServer() {}
 func (UnimplementedAuthServiceServer) testEmbeddedByValue()                     {}
@@ -107,7 +108,7 @@ func RegisterAuthServiceServer(s grpc.ServiceRegistrar, srv AuthServiceServer) {
 }
 
 func _AuthService_ValidateSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SessionRequest)
+	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -119,25 +120,25 @@ func _AuthService_ValidateSession_Handler(srv interface{}, ctx context.Context, 
 		FullMethod: AuthService_ValidateSession_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AuthServiceServer).ValidateSession(ctx, req.(*SessionRequest))
+		return srv.(AuthServiceServer).ValidateSession(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _AuthService_LoginWithTeleram_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _AuthService_LoginWithTelegram_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(LoginWithTelegramRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(AuthServiceServer).LoginWithTeleram(ctx, in)
+		return srv.(AuthServiceServer).LoginWithTelegram(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: AuthService_LoginWithTeleram_FullMethodName,
+		FullMethod: AuthService_LoginWithTelegram_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AuthServiceServer).LoginWithTeleram(ctx, req.(*LoginWithTelegramRequest))
+		return srv.(AuthServiceServer).LoginWithTelegram(ctx, req.(*LoginWithTelegramRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -154,8 +155,8 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AuthService_ValidateSession_Handler,
 		},
 		{
-			MethodName: "LoginWithTeleram",
-			Handler:    _AuthService_LoginWithTeleram_Handler,
+			MethodName: "LoginWithTelegram",
+			Handler:    _AuthService_LoginWithTelegram_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -2,13 +2,16 @@ syntax = "proto3";
 
 package github.com.treeesk.milesandus.auth_service;
 
+import "google/protobuf/empty.proto";
+
 option go_package = "github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth/v1";
 
 service Auth_service {
-  // сначала отправляется сессия пользователя, если ее нет, то телеграм данные
-  rpc ValidateSession(SessionRequest) returns (IdResponse) {}
-  // Отправка телеграм данных
-  rpc LoginWithTeleram(LoginWithTelegramRequest) returns (SessionResponse) {}
+  // Токен сессии передаётся в cookie через входящие метаданные.
+  rpc ValidateSession(google.protobuf.Empty) returns (IdResponse) {}
+
+  // При успешном входе токен передаётся через заголовок Set-Cookie.
+  rpc LoginWithTelegram(LoginWithTelegramRequest) returns (SessionResponse) {}
 
   // мб добавить логаут и подобное
 }
@@ -18,12 +21,10 @@ message LoginWithTelegramRequest {
 }
 
 message SessionResponse {
-  string session_token = 1;
-  string user_id = 2;
-}
+  reserved 1;
+  reserved "session_token";
 
-message SessionRequest {
-  string session_token = 1;
+  string user_id = 2;
 }
 
 message IdResponse {
