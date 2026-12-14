@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"log/slog"
 	"net"
 
 	v1 "github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth/v1"
@@ -24,9 +25,13 @@ func main() {
 	}
 	// создание структуры grpc сервиса
 	// через конструктор и присваение в интерфейс
-	handler := handler.
+	handl := handler.NewHandler()
 
 	grpcServer := grpc.NewServer()
-	v1.RegisterAuthServiceServer(grpcServer)
-	grpcServer.Serve(lis)
+	v1.RegisterAuthServiceServer(grpcServer, handl)
+	err = grpcServer.Serve(lis)
+	if err != nil {
+		log.Fatalf("failed to serve: %v", err)
+	}
+	slog.Info("Server started")
 }
