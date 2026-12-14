@@ -13,6 +13,8 @@ service Auth_service {
   rpc ValidateSession(google.protobuf.Empty) returns (IdResponse) {}
 
   // При успешном входе токен передаётся через заголовок Set-Cookie.
+  // Возвращает codes.InvalidArgument(400 error) если пользователь не передал initData
+  // Возвращает codes.Internal(500 error) если не удалось установить header с куки
   rpc LoginWithTelegram(LoginWithTelegramRequest) returns (SessionResponse) {}
 
   // мб добавить логаут и подобное
