@@ -2,12 +2,14 @@ package handler
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"net/http"
 	"strings"
 	"time"
 
 	v1 "github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth/v1"
+	"github.com/Treeesk/MilesAndUs/backend/Auth-service/internal/service"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
@@ -17,8 +19,8 @@ import (
 
 // Интерфейс представляющий сервис с бизнес логикой
 type AuthServise interface {
-	ValidateSession(ctx context.Context, sessionToken string) (userId string, expiresAt time.Time, err error)             // Верификация по куки
-	LoginWithTelegram(ctx context.Context, initdata string) (userId, sessionToken string, expiresAt time.Time, err error) // Верификация по данным, возврат куки
+	ValidateSession(ctx context.Context, sessionToken string) (userId string, expiresAt time.Time, err error) // Верификация по куки
+	LoginWithTelegram(ctx context.Context, initdata string) (service.LoginResult, error)                      // Верификация по данным, возврат куки
 }
 
 // Хэндлер обрабатывающий вызовы
@@ -56,8 +58,22 @@ func (h *Handler) ValidateSession(ctx context.Context, req *emptypb.Empty) (*v1.
 	defer cancel()
 	id, expiresAt, err := h.service.ValidateSession(workctx, sessionCookie.Value)
 	if err != nil {
-		// очищать куки в случае ошибки аутентификации
 		// ошибки из service и repos
+		if errors.Is(err, service.ErrSessionExpires) {
+			expiredCookie := (&http.Cookie{
+				Name:     "session_id",
+				Path:     "/",
+				MaxAge:   -1,
+				Secure:   true,
+				HttpOnly: true,
+				SameSite: http.SameSiteLaxMode,
+			}).String()
+			if err := grpc.SetHeader(ctx, metadata.Pairs("set-cookie", expiredCookie)); err != nil {
+				slog.ErrorContext(ctx, "failed to clear session cookie", "error", err)
+			}
+			return nil, status.Error(codes.Unauthenticated, "session expired")
+		}
+		return nil, status.Error(codes.Unauthenticated, "error")
 	}
 	cookie := &http.Cookie{
 		Name:     "session_id",
@@ -85,23 +101,23 @@ func (h *Handler) LoginWithTelegram(ctx context.Context, req *v1.LoginWithTelegr
 	}
 	workctx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
-	id, session, expiresAt, err := h.service.LoginWithTelegram(workctx, req.GetInitData())
+	loginResult, err := h.service.LoginWithTelegram(workctx, req.GetInitData())
 	if err != nil {
 		// ошибки service и repos
 	}
 	cookie := &http.Cookie{
 		Name:     "session_id",
-		Value:    session,
+		Value:    loginResult.SessionToken,
 		Path:     "/",
 		HttpOnly: true,
 		Secure:   true,
 		SameSite: http.SameSiteLaxMode,
-		Expires:  expiresAt,
+		Expires:  loginResult.ExpiresAt,
 	}
 	err = grpc.SetHeader(ctx, metadata.Pairs("set-cookie", cookie.String()))
 	if err != nil {
 		slog.ErrorContext(ctx, "failed to set session cookie", "error", err)
 		return nil, status.Error(codes.Internal, "fail to set cookie")
 	}
-	return &v1.SessionResponse{UserId: id}, nil
+	return &v1.SessionResponse{UserId: loginResult.UserID}, nil
 }

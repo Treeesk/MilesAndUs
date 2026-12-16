@@ -8,6 +8,7 @@ import (
 	v1 "github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth/v1"
 	"github.com/Treeesk/MilesAndUs/backend/Auth-service/internal/config"
 	"github.com/Treeesk/MilesAndUs/backend/Auth-service/internal/handler"
+	"github.com/Treeesk/MilesAndUs/backend/Auth-service/internal/service"
 	"github.com/joho/godotenv"
 	"google.golang.org/grpc"
 )
@@ -25,7 +26,8 @@ func main() {
 	}
 	// создание структуры grpc сервиса
 	// через конструктор и присваение в интерфейс
-	handl := handler.NewHandler()
+	authService := service.NewService()
+	handl := handler.NewHandler(authService)
 
 	grpcServer := grpc.NewServer()
 	v1.RegisterAuthServiceServer(grpcServer, handl)

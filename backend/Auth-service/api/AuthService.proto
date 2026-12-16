@@ -8,8 +8,7 @@ option go_package = "github.com/Treeesk/MilesAndUs/backend/Auth-service/gen/auth
 
 service Auth_service {
   // Токен сессии передаётся в cookie через входящие метаданные.
-  // Возвращает codes.Unauthenticated(401 error) если произошла ошибка парсинга или проверка cookie
-
+  // Возвращает codes.Unauthenticated(401 error) если произошла проверка cookie или сессии
   rpc ValidateSession(google.protobuf.Empty) returns (IdResponse) {}
 
   // При успешном входе токен передаётся через заголовок Set-Cookie.
