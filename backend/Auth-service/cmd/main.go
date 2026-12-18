@@ -26,7 +26,7 @@ func main() {
 	}
 	// создание структуры grpc сервиса
 	// через конструктор и присваение в интерфейс
-	authService := service.NewService()
+	authService := service.NewService(BotToken)
 	handl := handler.NewHandler(authService)
 
 	grpcServer := grpc.NewServer()

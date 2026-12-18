@@ -14,6 +14,7 @@ service Auth_service {
   // При успешном входе токен передаётся через заголовок Set-Cookie.
   // Возвращает codes.InvalidArgument(400 error) если пользователь не передал initData
   // Возвращает codes.Internal(500 error) если не удалось установить header с куки
+  // Возвращает codes.Internal(500 error) если не удалось спарсить Данные пользователя
   rpc LoginWithTelegram(LoginWithTelegramRequest) returns (SessionResponse) {}
 
   // мб добавить логаут и подобное

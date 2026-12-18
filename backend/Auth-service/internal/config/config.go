@@ -3,6 +3,7 @@ package config
 // Пакет инициализирующий переменные окружения(Подключение к БД и к backend)
 
 import (
+	"log"
 	"os"
 )
 
@@ -13,9 +14,14 @@ type Config struct {
 	DBUser     string
 	DBPassword string
 	DBName     string
+	BotToken   string
 }
 
 func Load() *Config {
+	secret := loadEnv("TELEGRAM_SECRET", " ")
+	if secret == " " {
+		log.Fatal("secret is required")
+	}
 	return &Config{
 		BaseURL:    loadEnv("BASE_URL", "localhost:8080"),
 		DBHost:     loadEnv("DB_HOST", "localhost"),
@@ -23,6 +29,7 @@ func Load() *Config {
 		DBUser:     loadEnv("DB_USER", "youruser"),
 		DBPassword: loadEnv("DB_PASSWORD", "yourpassword"),
 		DBName:     loadEnv("DB_NAME", "yourdbname"),
+		BotToken:   secret,
 	}
 }
 

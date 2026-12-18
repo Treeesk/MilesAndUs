@@ -104,6 +104,13 @@ func (h *Handler) LoginWithTelegram(ctx context.Context, req *v1.LoginWithTelegr
 	loginResult, err := h.service.LoginWithTelegram(workctx, req.GetInitData())
 	if err != nil {
 		// ошибки service и repos
+		if errors.Is(err, service.InternalErrors) {
+			return nil, status.Error(codes.Internal, "error in fields initData")
+		} else if errors.Is(err, service.ErrFields) {
+			return nil, status.Error(codes.Unauthenticated, "invalid Telegram initData")
+		}
+
+		return nil, status.Error(codes.Internal, "error")
 	}
 	cookie := &http.Cookie{
 		Name:     "session_id",
